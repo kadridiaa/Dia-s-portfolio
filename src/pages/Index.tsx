@@ -1,25 +1,28 @@
-import Header from "@/sections/Header";
-import Hero from "@/sections/Hero";
-import Experience from "@/sections/Experience";
-import Projects from "@/sections/Projects";
-import Skills from "@/sections/Skills";
-import Education from "@/sections/Education";
-import Team from "@/sections/Team";
-import Contact from "@/sections/Contact";
+import { LanguageProvider } from "@/contexts/LanguageContext";
+import Navbar from "@/components/Navbar";
+import FloatingBackground from "@/components/FloatingBackground";
+import HeroSection from "@/components/HeroSection";
+import SkillsSection from "@/components/SkillsSection";
+import EducationSection from "@/components/EducationSection";
+import ProjectsSection from "@/components/ProjectsSection";
+import InterestsSection from "@/components/InterestsSection";
+import ContactSection from "@/components/ContactSection";
 
-const Index = () => (
-  <>
-    <Header />
-    <main id="contenu">
-      <Hero />
-      <Experience />
-      <Projects />
-      <Skills />
-      <Education />
-      <Team />
-    </main>
-    <Contact />
-  </>
-);
+const Index = () => {
+  return (
+    <LanguageProvider>
+      <div className="min-h-screen bg-background relative">
+        <FloatingBackground />
+        <Navbar />
+        <HeroSection />
+        <SkillsSection />
+        <EducationSection />
+        <ProjectsSection />
+        <InterestsSection />
+        <ContactSection />
+      </div>
+    </LanguageProvider>
+  );
+};
 
 export default Index;
