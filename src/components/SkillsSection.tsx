@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Globe, Server, Database, Boxes, Bug } from "lucide-react";
+import { BarChart3, Boxes, BrainCircuit, Bug, Database, Globe, Server, Workflow, type LucideIcon } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const SkillBar = ({ name, percent, delay }: { name: string; percent: number; delay: number }) => (
@@ -22,17 +22,34 @@ const SkillBar = ({ name, percent, delay }: { name: string; percent: number; del
         transition={{ duration: 1, delay: delay + 0.2, ease: "easeOut" }}
         className="absolute h-full rounded-full"
         style={{
-          background: `linear-gradient(90deg, hsl(var(--primary)) 0%, hsl(142 70% 60%) ${percent}%, hsl(var(--muted)) ${percent}%)`,
+          background: "linear-gradient(90deg, hsl(var(--primary)), hsl(142 70% 60%))",
         }}
       />
     </div>
   </motion.div>
 );
 
+interface Category {
+  icon: LucideIcon;
+  title: string;
+  skills?: { name: string; percent: number }[];
+  tags?: string[];
+}
+
 const SkillsSection = () => {
   const { t } = useLanguage();
 
-  const categories = [
+  const categories: Category[] = [
+    {
+      icon: Workflow,
+      title: "Data Engineering",
+      tags: ["dbt", "Snowflake", "Apache Airflow", "Apache Spark", "ELT / ETL", "pandas", "DuckDB", "SQL", t("skills.quality")],
+    },
+    {
+      icon: BrainCircuit,
+      title: t("skills.ai"),
+      tags: ["scikit-learn", "LightGBM", "XGBoost", "SHAP", "PyTorch", "CNN", "GAN", "Transformers", "Q-learning"],
+    },
     {
       icon: Globe,
       title: "Frontend",
@@ -82,11 +99,16 @@ const SkillsSection = () => {
       icon: Boxes,
       title: t("skills.architecture"),
       skills: [
-        { name: "POO / MVC", percent: 85 },
-        { name: "Structures de données", percent: 80 },
+        { name: t("skills.oop"), percent: 85 },
+        { name: t("skills.structures"), percent: 80 },
         { name: "AGILE / Scrum", percent: 75 },
         { name: "Git / GitHub", percent: 85 },
       ],
+    },
+    {
+      icon: BarChart3,
+      title: t("skills.tools"),
+      tags: ["D3.js", "Streamlit", "Folium", "Babylon.js", "Docker", "RabbitMQ", "Flask", "Neo4j", "pytest"],
     },
   ];
 
@@ -119,7 +141,16 @@ const SkillsSection = () => {
                 </div>
                 <h3 className="font-semibold text-lg">{cat.title}</h3>
               </div>
-              {cat.skills.map((skill, j) => (
+              {cat.tags && (
+                <div className="flex flex-wrap gap-2.5">
+                  {cat.tags.map((tag) => (
+                    <span key={tag} className="text-sm font-medium px-3.5 py-2 rounded-lg bg-secondary border border-border hover:border-primary/30 hover:text-primary transition-colors">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              )}
+              {cat.skills?.map((skill, j) => (
                 <SkillBar key={skill.name} name={skill.name} percent={skill.percent} delay={j * 0.05} />
               ))}
             </motion.div>

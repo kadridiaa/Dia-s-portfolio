@@ -7,7 +7,7 @@ const InterestsSection = () => {
 
   return (
     <section className="py-16 px-4">
-      <div className="max-w-5xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <div className="grid md:grid-cols-2 gap-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}

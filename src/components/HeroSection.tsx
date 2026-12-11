@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowDown, Mail, MapPin } from "lucide-react";
+import { ArrowDown, Car, Github, Languages, Linkedin, Mail, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
 
@@ -7,7 +7,7 @@ const HeroSection = () => {
   const { t } = useLanguage();
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden px-4">
+    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden px-4 pt-20 pb-20">
       {/* Grid background */}
       <div className="absolute inset-0 opacity-[0.03]" style={{
         backgroundImage: 'linear-gradient(hsl(var(--primary)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--primary)) 1px, transparent 1px)',
@@ -23,10 +23,10 @@ const HeroSection = () => {
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6 }}
-          className="mb-8"
+          className="mb-6"
         >
-          <div className="w-32 h-32 mx-auto rounded-full overflow-hidden border-2 border-primary/30 shadow-[0_0_40px_hsl(var(--primary)/0.2)]">
-            <img src="/images/profile.jpg" alt="Dia-eddine KADRI" className="w-full h-full object-cover" />
+          <div className="w-36 h-36 mx-auto rounded-full overflow-hidden border-2 border-primary/30 shadow-[0_0_40px_hsl(var(--primary)/0.2)]">
+            <img src="/images/profile.jpg" alt="Dia-eddine KADRI" className="w-full h-full object-cover object-[50%_18%] scale-[1.35] origin-[50%_30%]" />
           </div>
         </motion.div>
 
@@ -35,6 +35,10 @@ const HeroSection = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
+          <p className="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full border border-primary/30 bg-primary/10 text-primary text-xs sm:text-sm">
+            <span className="w-2 h-2 rounded-full bg-primary" />
+            {t("hero.available")}
+          </p>
           <p className="text-primary font-mono text-sm tracking-widest uppercase mb-4">
             &lt;{t("hero.greeting")}&gt;
           </p>
@@ -60,15 +64,19 @@ const HeroSection = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.5 }}
-          className="flex flex-wrap items-center justify-center gap-4 mb-12"
+          className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 mb-8"
         >
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <MapPin className="w-4 h-4 text-primary" />
-            Nice, France
+            {t("hero.mobility")}
           </div>
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <Mail className="w-4 h-4 text-primary" />
-            diaakad19@gmail.com
+            <Languages className="w-4 h-4 text-primary" />
+            {t("hero.languages")}
+          </div>
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <Car className="w-4 h-4 text-primary" />
+            {t("hero.licence")}
           </div>
         </motion.div>
 
@@ -86,17 +94,35 @@ const HeroSection = () => {
           </Button>
         </motion.div>
 
+        <div className="flex justify-center gap-3 mt-6">
+          {[
+            { icon: Github, label: "GitHub", href: "https://github.com/kadridiaa" },
+            { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/dia-eddine-kadri-96740725a/" },
+            { icon: Mail, label: "Email", href: "mailto:diaakad19@gmail.com" },
+          ].map((s) => (
+            <a
+              key={s.label}
+              href={s.href}
+              aria-label={s.label}
+              {...(s.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              className="w-11 h-11 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/30 transition-all"
+            >
+              <s.icon className="w-5 h-5" />
+            </a>
+          ))}
+        </div>
+      </div>
+
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.2, duration: 0.6 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2"
+          className="absolute bottom-6 inset-x-0 flex justify-center"
         >
-          <a href="#skills" className="text-muted-foreground hover:text-primary transition-colors">
+          <a href="#skills" aria-label={t("nav.skills")} className="text-muted-foreground hover:text-primary transition-colors">
             <ArrowDown className="w-5 h-5 animate-bounce" />
           </a>
         </motion.div>
-      </div>
     </section>
   );
 };

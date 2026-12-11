@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Github, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
 
@@ -26,7 +26,7 @@ const ContactSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.15 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-6 mb-10"
+          className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-6 mb-10"
         >
           <a href="mailto:diaakad19@gmail.com" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors">
             <Mail className="w-4 h-4" /> diaakad19@gmail.com
@@ -37,6 +37,12 @@ const ContactSection = () => {
           <span className="flex items-center gap-2 text-sm text-muted-foreground">
             <MapPin className="w-4 h-4" /> Nice, France
           </span>
+          <a href="https://www.linkedin.com/in/dia-eddine-kadri-96740725a/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors">
+            <Linkedin className="w-4 h-4" /> LinkedIn
+          </a>
+          <a href="https://github.com/kadridiaa" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors">
+            <Github className="w-4 h-4" /> GitHub
+          </a>
         </motion.div>
 
         <motion.div
@@ -51,7 +57,7 @@ const ContactSection = () => {
         </motion.div>
       </div>
 
-      <div className="max-w-5xl mx-auto mt-24 pt-8 border-t border-border text-center">
+      <div className="max-w-6xl mx-auto mt-24 pt-8 border-t border-border text-center">
         <p className="text-xs text-muted-foreground font-mono">
           {t("contact.footer")}
         </p>

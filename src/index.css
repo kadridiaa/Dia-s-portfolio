@@ -22,7 +22,7 @@
     --secondary-foreground: 210 20% 92%;
 
     --muted: 220 14% 12%;
-    --muted-foreground: 215 15% 55%;
+    --muted-foreground: 215 15% 65%;
 
     --accent: 260 60% 60%;
     --accent-foreground: 210 20% 98%;
@@ -58,7 +58,7 @@
     --secondary: 220 16% 14%;
     --secondary-foreground: 210 20% 92%;
     --muted: 220 14% 12%;
-    --muted-foreground: 215 15% 55%;
+    --muted-foreground: 215 15% 65%;
     --accent: 260 60% 60%;
     --accent-foreground: 210 20% 98%;
     --destructive: 0 62.8% 30.6%;
@@ -98,6 +98,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 3rem;
 }
 
 /* Custom scrollbar */
