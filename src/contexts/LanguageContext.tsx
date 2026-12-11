@@ -115,6 +115,11 @@ export const translations: Record<string, Record<Lang, string>> = {
     en: "Two-person project: an agent learns to set prices with no demand model, compared with dynamic programming.",
   },
   "projects.rl.result": { fr: "95,6\u00a0% du revenu optimal avec Q-learning", en: "95.6% of optimal revenue with Q-learning" },
+  "projects.museum.title": { fr: "Musée du Temps, 2006 à 2046", en: "Museum of Time, 2006 to 2046" },
+  "projects.museum.desc": {
+    fr: "Musée 3D des réussites de l'humanité, à visiter dans le navigateur. Réalisé pour la Nuit de l'Info 2026.",
+    en: "A 3D museum of humanity's achievements, explored in the browser. Built for Nuit de l'Info 2026.",
+  },
   "projects.thorfin.title": { fr: "Thorfin, jeu 3D", en: "Thorfin, 3D game" },
   "projects.thorfin.desc": {
     fr: "Jeu de défense de tour en 3D avec Babylon.js, jouable dans le navigateur.",

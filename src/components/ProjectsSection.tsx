@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Box, Construction, ExternalLink, Gamepad2, Github, Globe, Plane, ShieldAlert, ShoppingCart, Tags, TrendingUp, Users, type LucideIcon } from "lucide-react";
+import { Box, Construction, ExternalLink, Gamepad2, Github, Globe, Landmark, Plane, ShieldAlert, ShoppingCart, Tags, TrendingUp, Users, type LucideIcon } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 interface Project {
@@ -61,6 +61,17 @@ const ProjectsSection = () => {
       description: t("projects.rl.desc"),
       tech: ["Python", "Q-learning", "SARSA", "pytest"],
       links: [{ label: "GitHub", url: "https://github.com/kadridiaa/airline-dynamic-pricing-RL" }],
+    },
+    {
+      icon: Landmark,
+      title: t("projects.museum.title"),
+      location: "Nice — 2026",
+      description: t("projects.museum.desc"),
+      tech: ["JavaScript", "Three.js", "Vite"],
+      links: [
+        { label: "GitHub", url: "https://github.com/kadridiaa/musee-du-temps-2006-2046" },
+        { label: "Live Demo", url: "https://kadridiaa.github.io/musee-du-temps-2006-2046/", live: true },
+      ],
     },
     {
       icon: Box,
