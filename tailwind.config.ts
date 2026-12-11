@@ -14,6 +14,13 @@ export default {
     },
     extend: {
       colors: {
+        // Palette tirée de la photo : bleu du ciel, doré de l'étole.
+        sea: "#1a5a9e",
+        sash: "#f8cf95",
+        mist: "#e6f0f8",
+        haze: "#8fb3d3",
+        ink: "#142434",
+        soft: "#4a5b6c",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

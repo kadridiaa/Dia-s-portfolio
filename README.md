@@ -1,19 +1,8 @@
-# Dia's Portfolio
+# Portfolio de Dia-Eddine Kadri
 
-A modern, responsive developer portfolio built with React, TypeScript, Vite, Tailwind CSS, and shadcn/ui.
+Site en ligne : https://dia-eddinekadri.vercel.app
 
-## Overview
-
-This portfolio presents:
-
-- Hero / introduction section
-- Skills section
-- Education section
-- Projects & experience section
-- Interests section
-- Contact section
-
-It also includes a built-in French/English language toggle through a dedicated language context.
+One-page portfolio in French and English: experience, data and AI projects with their measured results, skills, education and contact. Every push to `main` is deployed by Vercel.
 
 ## Tech Stack
 
@@ -22,7 +11,6 @@ It also includes a built-in French/English language toggle through a dedicated l
 - Vite 5
 - Tailwind CSS
 - shadcn/ui + Radix UI
-- Framer Motion
 - Vitest + Testing Library
 
 ## Getting Started
@@ -62,27 +50,14 @@ Open the URL shown in your terminal (usually `http://localhost:5173`).
 
 ```text
 src/
-  components/
-    HeroSection.tsx
-    SkillsSection.tsx
-    EducationSection.tsx
-    ProjectsSection.tsx
-    InterestsSection.tsx
-    ContactSection.tsx
-    ui/
-  contexts/
-    LanguageContext.tsx
-  pages/
-    Index.tsx
-    NotFound.tsx
+  data/portfolio.ts      All the content, in French and English
+  sections/              Header, Hero, Experience, Projects, Skills, Education, Team, Contact
+  contexts/              Language choice, remembered between visits
+  pages/                 Index, NotFound
+  test/                  Content and page tests
 ```
 
-## Customization
-
-- Main landing page composition: `src/pages/Index.tsx`
-- Language content and translation keys: `src/contexts/LanguageContext.tsx`
-- Global styles: `src/index.css` and `src/App.css`
-- Public assets: `public/images/`
+To update the site, edit `src/data/portfolio.ts`: the tests check that every text exists in both languages. Colours are in `tailwind.config.ts`, global styles in `src/index.css`, photos in `public/images/`.
 
 ## Build & Deploy
 
